@@ -29,6 +29,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
     window.setTimeout(() => setCopied(false), 1500);
   };
 
+  // Shown so people can tell whether their saved bookmark is out of date
+  const codeVersion = project.bookmarkletCode?.match(/VERSION = "([\d.]+)"/)?.[1];
+
   useEffect(() => {
     if (!project.bookmarkletCode) return;
     if (!bookmarkletRef.current) return;
@@ -75,7 +78,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                   <div className={styles.winBar}>
                     <span>{(project.bookmarkletName || project.name).toLowerCase().replace(/\s+/g, '-')}.js</span>
                     <span className={styles.winBytes}>
-                      {(project.bookmarkletCode.length / 1024).toFixed(1)} kb
+                      {codeVersion && `v${codeVersion} · `}{(project.bookmarkletCode.length / 1024).toFixed(1)} kb
                     </span>
                   </div>
                   <textarea

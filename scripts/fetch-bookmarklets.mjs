@@ -24,7 +24,7 @@ const BOOKMARKLETS = [
   {
     name: 'igFollowChecker',
     repo: 'thanhk/ig-follow-checker',
-    branch: process.env.BOOKMARKLET_VERSION || 'v1.2.2', // Pin to stable version
+    branch: process.env.BOOKMARKLET_VERSION || 'v1.3.0', // Pin to stable version
     file: 'src/bookmarklet.js',
     // Fallback to local file if fetch fails (for offline dev)
     fallbackPath: '../src/lib/bookmarklets.ts',
