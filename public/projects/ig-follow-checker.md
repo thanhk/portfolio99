@@ -1,5 +1,5 @@
 ---
-name: "IG_FOLLOW_CHECKER"
+name: "IG Follow Checker"
 description: "A bookmarklet to view your Instagram follower statistics"
 tech: "Javascript"
 ---
@@ -61,7 +61,7 @@ However, it is not easy for a non-technical person to run these scripts. I thoug
 
 ## Technical Details
 
-This code uses the Instagram GraphQL endpoint to scrape the followers and following list and compares them into some useful lists. I found the source code on some Stack Overflow post, which just had the user scraping logic. I improved the code, converted it to a bookmarklet, and added some useful features.
+This code uses Instagram's friendships API to fetch the followers and following list and compares them into some useful lists. I found the source code on some Stack Overflow post, which just had the user scraping logic. I improved the code, converted it to a bookmarklet, and added some useful features.
 
 
 ## Script Overview
@@ -69,8 +69,8 @@ This code uses the Instagram GraphQL endpoint to scrape the followers and follow
 Here's a breakdown of the bookmarklet's operations:
 
 1. **Gets your Instagram username:** Either detects it from the current page URL or prompts you to enter one
-2. **Fetches user ID:** Makes a request to Instagram's search API to convert username → user ID
-3. **Retrieves followers:** Uses Instagram's GraphQL API to fetch your complete followers list (paginated in batches of 50)
+2. **Fetches user ID:** Loads the Instagram profile page and reads the user ID from it
+3. **Retrieves followers:** Uses Instagram's friendships API to fetch your complete followers list, one page at a time
 4. **Retrieves following:** Uses the same API to fetch your complete following list
 5. **Compares lists:** Performs set operations to find:
    - People who don't follow you back
@@ -79,7 +79,7 @@ Here's a breakdown of the bookmarklet's operations:
 6. **Displays results:** Creates a modal overlay with tabs to browse different lists
 7. **Provides export options:** Allows downloading data as CSV or copying as JSON/text
 
-**Rate limiting:** The code includes 150ms delays between paginated requests to avoid overwhelming Instagram's servers.
+**Rate limiting:** The code includes 400ms delays between paginated requests to avoid overwhelming Instagram's servers.
 
 
 ## Limitations
@@ -87,7 +87,7 @@ Here's a breakdown of the bookmarklet's operations:
 - **Instagram's terms:** This bookmarklet uses Instagram's internal APIs, which may change without notice
 - **Rate limits:** Instagram may limit how quickly you can fetch data
 - **Private accounts:** You can only see followers/following for accounts you have permission to view
-- **API changes:** Instagram occasionally updates their GraphQL query hashes, which may break the bookmarklet until updated
+- **API changes:** Instagram occasionally changes or removes these endpoints, which may break the bookmarklet until updated
 
 
 ### Challenges

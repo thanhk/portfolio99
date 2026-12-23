@@ -24,7 +24,7 @@ const BOOKMARKLETS = [
   {
     name: 'igFollowChecker',
     repo: 'thanhk/ig-follow-checker',
-    branch: process.env.BOOKMARKLET_VERSION || 'v1.2.0', // Pin to stable version
+    branch: process.env.BOOKMARKLET_VERSION || 'v1.2.2', // Pin to stable version
     file: 'src/bookmarklet.js',
     // Fallback to local file if fetch fails (for offline dev)
     fallbackPath: '../src/lib/bookmarklets.ts',
@@ -41,6 +41,9 @@ function fetchFromGitHub(repo, branch, file) {
     console.log(`  Fetching: ${url}`);
 
     https.get(url, (res) => {
+      // Drain error responses, or the open socket keeps the process from exiting
+      if (res.statusCode !== 200) res.resume();
+
       if (res.statusCode === 404) {
         reject(new Error(`File not found: ${url}`));
         return;

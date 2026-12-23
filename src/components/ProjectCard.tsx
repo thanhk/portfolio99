@@ -73,7 +73,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               {project.bookmarkletCode && (
                 <div className={styles.win}>
                   <div className={styles.winBar}>
-                    <span>{(project.bookmarkletName || project.name).toLowerCase()}.js</span>
+                    <span>{(project.bookmarkletName || project.name).toLowerCase().replace(/\s+/g, '-')}.js</span>
                     <span className={styles.winBytes}>
                       {(project.bookmarkletCode.length / 1024).toFixed(1)} kb
                     </span>
