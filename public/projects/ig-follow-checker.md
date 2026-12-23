@@ -1,5 +1,5 @@
 ---
-name: "IG_FOLLOW_CHECKER"
+name: "IG Follow Checker"
 description: "A bookmarklet to view your Instagram follower statistics"
 tech: "Javascript"
 ---
@@ -16,7 +16,9 @@ However, it is not easy for a non-technical person to run these scripts. I thoug
 - Simple one-click run
 - Modal UI
 - Tabs for various follower/following comparisons
-- Search for logged in user or specify username
+- See who unfollowed you since your last check
+- Search results, and hide people you don't expect to follow back
+- Checks your own account, or any profile you can view
 - Copy list as JSON, string list
 - Export to CSV
 
@@ -46,7 +48,7 @@ However, it is not easy for a non-technical person to run these scripts. I thoug
 6. **View results:** A modal will appear showing:
    - Who doesn't follow you back
    - Who you don't follow back
-   - Mutual followers
+   - Who unfollowed since your last check
    - All followers/following lists
 7. **Export data** (optional): Use the copy/download buttons to save results as JSON or CSV
 8. **Search other users:** Click "Change user" to analyze any public Instagram account
@@ -54,32 +56,32 @@ However, it is not easy for a non-technical person to run these scripts. I thoug
 
 ## Security & Privacy
 
-**Privacy:** This bookmarklet/JavaScript runs entirely in your browser - no data is sent or stored anywhere. View the source code by visiting the GitHub link.
+**Privacy:** This bookmarklet/JavaScript runs entirely in your browser - no data is sent to anyone but Instagram. Your last follower list and settings are saved only in your browser, to spot unfollowers. View the source code by visiting the GitHub link.
 
 **Permissions needed:** You must be logged into Instagram for this to work, as it uses your existing session to fetch your follower data.
 
 
 ## Technical Details
 
-This code uses the Instagram GraphQL endpoint to scrape the followers and following list and compares them into some useful lists. I found the source code on some Stack Overflow post, which just had the user scraping logic. I improved the code, converted it to a bookmarklet, and added some useful features.
+This code uses Instagram's friendships API to fetch the followers and following list and compares them into some useful lists. I found the source code on some Stack Overflow post, which just had the user scraping logic. I improved the code, converted it to a bookmarklet, and added some useful features.
 
 
 ## Script Overview
 
 Here's a breakdown of the bookmarklet's operations:
 
-1. **Gets your Instagram username:** Either detects it from the current page URL or prompts you to enter one
-2. **Fetches user ID:** Makes a request to Instagram's search API to convert username → user ID
-3. **Retrieves followers:** Uses Instagram's GraphQL API to fetch your complete followers list (paginated in batches of 50)
-4. **Retrieves following:** Uses the same API to fetch your complete following list
+1. **Gets your Instagram username:** Uses the profile you're viewing, or your own account anywhere else on Instagram
+2. **Fetches user ID:** Loads the Instagram profile page and reads the user ID from it
+3. **Retrieves followers:** Uses Instagram's friendships API to fetch your complete followers list, one page at a time
+4. **Retrieves following:** Uses the same API to fetch your complete following list, at the same time as followers
 5. **Compares lists:** Performs set operations to find:
    - People who don't follow you back
    - People you don't follow back
-   - Mutual connections
+   - People who unfollowed since your last check
 6. **Displays results:** Creates a modal overlay with tabs to browse different lists
 7. **Provides export options:** Allows downloading data as CSV or copying as JSON/text
 
-**Rate limiting:** The code includes 150ms delays between paginated requests to avoid overwhelming Instagram's servers.
+**Rate limiting:** The code spaces out requests for each list by at least 400ms, and waits when Instagram asks it to slow down, to avoid overwhelming Instagram's servers.
 
 
 ## Limitations
@@ -87,7 +89,7 @@ Here's a breakdown of the bookmarklet's operations:
 - **Instagram's terms:** This bookmarklet uses Instagram's internal APIs, which may change without notice
 - **Rate limits:** Instagram may limit how quickly you can fetch data
 - **Private accounts:** You can only see followers/following for accounts you have permission to view
-- **API changes:** Instagram occasionally updates their GraphQL query hashes, which may break the bookmarklet until updated
+- **API changes:** Instagram occasionally changes or removes these endpoints, which may break the bookmarklet until updated
 
 
 ### Challenges
